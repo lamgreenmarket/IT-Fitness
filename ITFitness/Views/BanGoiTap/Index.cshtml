@@ -1,0 +1,88 @@
+﻿@model ITFitness.Models.BanGoiTapViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Bán gói tập";
+}
+
+<div class="mx-auto py-4" style="max-width: 720px;">
+    <h1 class="mb-4">Bán gói tập</h1>
+    <a asp-controller="HoaDon" asp-action="Index"
+       class="btn btn-outline-success mb-3">Tra cứu hóa đơn</a>
+    @if (TempData["ThanhCongHoaDon"] is string thanhCong)
+    {
+        <div class="alert alert-success" role="status">@thanhCong</div>
+    }
+
+    @if (TempData["LoiHoaDon"] is string loi)
+    {
+        <div class="alert alert-danger" role="alert">@loi</div>
+    }
+
+    @if (Model.ThongBaoLoi is not null)
+    {
+        <div class="alert alert-danger" role="alert">@Model.ThongBaoLoi</div>
+    }
+    else
+    {
+        <form asp-controller="BanGoiTap" asp-action="XacNhanThuTien" method="post">
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="hoiVien" class="form-label">Hội viên</label>
+                    <select id="hoiVien" name="maHoiVien" class="form-select" required>
+                        <option value="">Chọn hội viên</option>
+                        @foreach (var hoiVien in Model.HoiViens)
+                        {
+                            <option value="@hoiVien.MaHoiVien">@hoiVien.HoTen</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="goiTap" class="form-label">Gói tập</label>
+                    <select id="goiTap" name="maGoiTap" class="form-select" required>
+                        <option value="">Chọn gói tập</option>
+                        @foreach (var goi in Model.GoiTaps)
+                        {
+                            <option value="@goi.MaGoiTap"
+                                    data-gia="@goi.Gia.ToString(CultureInfo.InvariantCulture)">
+                                @goi.TenGoi
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-light rounded p-3 mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Số tiền</span>
+                    <strong id="soTien">—</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Phương thức thanh toán</span>
+                    <strong>Tiền mặt</strong>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Xác nhận đã thu tiền
+            </button>
+        </form>
+
+        <script>
+                const goiTap = document.getElementById('goiTap');
+                const soTien = document.getElementById('soTien');
+                const dinhDangTien = new Intl.NumberFormat('vi-VN');
+
+                function hienThiSoTien() {
+                    const gia = goiTap.selectedOptions[0]?.dataset.gia;
+                    soTien.textContent = gia
+                        ? dinhDangTien.format(Number(gia)) + ' đồng'
+                        : '—';
+                }
+
+                goiTap.addEventListener('change', hienThiSoTien);
+                hienThiSoTien();
+        </script>
+    }
+</div>

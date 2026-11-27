@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="mx-auto py-4" style="max-width: 420px;">
+    <h1 class="mb-4">Đăng nhập nhân viên</h1>
+
+    <form asp-controller="TaiKhoan" asp-action="DangNhap" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label for="tenDangNhap" class="form-label">Tên đăng nhập</label>
+            <input id="tenDangNhap" name="tenDangNhap" class="form-control"
+                   autocomplete="username" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="matKhau" class="form-label">Mật khẩu</label>
+            <input id="matKhau" name="matKhau" type="password" class="form-control"
+                   autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Đăng nhập</button>
+    </form>
+</div>

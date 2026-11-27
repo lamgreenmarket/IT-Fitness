@@ -1,0 +1,70 @@
+﻿@model List<ITFitness.Controllers.HoaDonHienThi>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Hóa đơn";
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var chiTiet = ViewData["ChiTiet"] as ITFitness.Controllers.HoaDonHienThi;
+}
+
+<div class="py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Hóa đơn</h1>
+        <a asp-controller="BanGoiTap" asp-action="Index"
+           class="btn btn-outline-success">Bán gói tập</a>
+    </div>
+
+    @if (ViewData["Loi"] is string loi)
+    {
+        <div class="alert alert-danger" role="alert">@loi</div>
+    }
+    else if (Model.Count == 0)
+    {
+        <p>Chưa có hóa đơn.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã hóa đơn</th>
+                        <th>Ngày giờ</th>
+                        <th>Hội viên</th>
+                        <th>Gói tập</th>
+                        <th>Số tiền</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var hoaDon in Model)
+                    {
+                        <tr>
+                            <td>@($"HD{hoaDon.MaHoaDon:D3}")</td>
+                            <td>@hoaDon.NgayLap.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@hoaDon.HoiVien</td>
+                            <td>@hoaDon.GoiTap</td>
+                            <td>@hoaDon.SoTien.ToString("N0", vi) đồng</td>
+                            <td>
+                                <a asp-action="Index" asp-route-id="@hoaDon.MaHoaDon"
+                                   class="btn btn-sm btn-outline-success">Xem chi tiết</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (chiTiet is not null)
+        {
+            <section class="bg-light rounded p-4 mt-3">
+                <h2 class="h5">Chi tiết hóa đơn @($"HD{chiTiet.MaHoaDon:D3}")</h2>
+                <p class="mb-1">Hội viên: @chiTiet.HoiVien</p>
+                <p class="mb-1">Gói tập: @chiTiet.GoiTap</p>
+                <p class="mb-1">Ngày giờ: @chiTiet.NgayLap.ToString("dd/MM/yyyy HH:mm")</p>
+                <p class="mb-1">Phương thức thanh toán: @chiTiet.PhuongThucThanhToan</p>
+                <p class="mb-0"><strong>Số tiền: @chiTiet.SoTien.ToString("N0", vi) đồng</strong></p>
+            </section>
+        }
+    }
+</div>
